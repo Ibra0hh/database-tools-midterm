@@ -1,4 +1,4 @@
-import { copy } from './study-copy.mjs?v=52d9946bfd3f';
+import { copy } from './study-copy.mjs?v=32ffb8b8d413';
 import { englishTopics, translateExamIndex } from './english-index.mjs?v=3799df9107ab';
 
 const arabicTopics = {
@@ -27,6 +27,7 @@ const iconPaths = {
     done: '<circle cx="10" cy="10" r="7.5"/><path d="m6.8 10 2.2 2.2 4.2-4.5"/>',
 };
 const number = new Intl.NumberFormat(language === 'en' ? 'en' : 'ar-JO-u-nu-arab');
+const topicList = new Intl.ListFormat(language, { style: 'short', type: 'conjunction' });
 const topics = document.querySelector('#topics');
 const filters = document.querySelector('#filters');
 const feedback = document.querySelector('#feedback');
@@ -200,10 +201,10 @@ function renderProgress(progress, force = false) {
     if (!force && state && (progress.revision < state.revision || (progress.revision === state.revision &&
         Object.keys(catalog).every((id) => progress.statuses[id] === state.statuses[id])))) return;
     state = progress;
-    let completed = 0;
+    const brief = { done: [], review: [] };
     for (const [id, row] of rows) {
         const status = state.statuses[id] || 'pending';
-        if (status === 'done') completed++;
+        brief[status]?.push(catalog[id][0]);
         row.item.dataset.status = status;
         row.badge.textContent = statuses[status];
         row.icon.innerHTML = icon(status);
@@ -220,12 +221,17 @@ function renderProgress(progress, force = false) {
     document.querySelector('#current-subtitle').textContent = catalog[current]?.[2] || strings.allComplete;
     currentLink.href = current ? `#${current}` : '#index';
     currentLink.textContent = current ? strings.openTopic : strings.returnToIndex;
-    const formattedCount = strings.count(number.format(completed), number.format(rows.size));
+    const formattedCount = strings.count(number.format(brief.done.length), number.format(rows.size));
     document.querySelector('#progress-count').textContent = formattedCount;
     const progressBar = document.querySelector('#study-progress');
     progressBar.max = rows.size;
-    progressBar.value = completed;
+    progressBar.value = brief.done.length;
     progressBar.setAttribute('aria-valuetext', `${formattedCount} ${strings.completed}`);
+    document.querySelector('#brief-done').textContent = brief.done.length ? topicList.format(brief.done) : strings.briefEmpty;
+    document.querySelector('#brief-review-row').hidden = !brief.review.length;
+    document.querySelector('#brief-review').textContent = topicList.format(brief.review);
+    document.querySelector('#brief-position-label').textContent = state.current ? strings.current : strings.next;
+    document.querySelector('#brief-position').textContent = catalog[current]?.[0] || strings.complete;
     setFilter(activeFilter);
 }
 

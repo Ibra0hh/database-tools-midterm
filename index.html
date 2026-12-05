@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f4f6f3">
     <title>فهرس الميد | أدوات قواعد البيانات</title>
-    <link rel="stylesheet" href="./styles.css?v=366ef3513506">
-    <script type="module" src="./app.js?v=c99747bac144"></script>
+    <link rel="stylesheet" href="./styles.css?v=a68738301a45">
+    <script type="module" src="./app.js?v=4ad3abbb6d41"></script>
 </head>
 <body>
     <a class="skip" href="#index" data-copy="skip">انتقل لمواضيع الميد</a>
@@ -46,6 +46,14 @@
                 <p id="progress-caption" data-copy="completed">موضوع مكتمل</p>
                 <progress id="study-progress" aria-labelledby="progress-title" value="0" max="1"></progress>
                 <small id="browser-progress-note" data-copy="browserNote" hidden>تقدّمك محفوظ بهالمتصفّح.</small>
+                <details id="progress-brief" class="progress-brief">
+                    <summary data-copy="brief">ملخّص الدراسة</summary>
+                    <dl>
+                        <div><dt data-copy="briefDone">خلصت</dt><dd id="brief-done"></dd></div>
+                        <div id="brief-review-row" hidden><dt data-copy="briefReview">للمراجعة</dt><dd id="brief-review"></dd></div>
+                        <div><dt id="brief-position-label"></dt><dd id="brief-position"></dd></div>
+                    </dl>
+                </details>
             </section>
         </div>
 
