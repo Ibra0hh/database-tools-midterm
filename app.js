@@ -1,4 +1,4 @@
-import { copy } from './study-copy.mjs?v=ac4f30f82700';
+import { copy } from './study-copy.mjs?v=52d9946bfd3f';
 import { englishTopics, translateExamIndex } from './english-index.mjs?v=3799df9107ab';
 
 const arabicTopics = {
@@ -34,7 +34,7 @@ const currentLink = document.querySelector('#current-link');
 const languageSwitch = document.querySelector('#language-switch');
 const rows = new Map();
 const online = document.documentElement.dataset.hosted === 'pages';
-const hostedProgress = online ? await import('./pages-progress.mjs?v=9379ec810423') : null;
+const hostedProgress = online ? await import('./pages-progress.mjs?v=6c3a1666e862') : null;
 let activeFilter = 'all';
 let state;
 let patching = false;
@@ -63,6 +63,7 @@ function localizeShell() {
         filters.setAttribute('aria-label', strings.filters);
         if (online) document.querySelector('[data-copy="worksheet"]').textContent = 'Worksheet on Learning';
     }
+    document.querySelector('#browser-progress-note').hidden = !online;
     updateLanguageLink();
 }
 
@@ -72,8 +73,8 @@ function icon(name) {
 
 async function requestProgress(options) {
     if (hostedProgress) {
-        try { return await hostedProgress.requestProgress(Object.keys(catalog), options?.body); }
-        catch { throw new Error(strings.connectionError); }
+        try { return hostedProgress.requestProgress(Object.keys(catalog), options?.body); }
+        catch { throw new Error(strings.storageError); }
     }
     const response = await fetch('./api/progress', { cache: 'no-store', ...options });
     if (!response.ok) throw new Error(strings.connectionError);
@@ -283,15 +284,18 @@ try {
     const [, progress] = await Promise.all([loadIndex(), requestProgress()]);
     renderProgress(progress, true);
     openLink();
-    setInterval(async () => {
+    async function refreshProgress(force = false) {
         if (document.hidden || patching) return;
-        try { renderProgress(await requestProgress()); } catch { /* Keep the last saved snapshot visible and retry. */ }
-    }, online ? 15000 : 2000);
-    document.addEventListener('visibilitychange', async () => {
-        if (!document.hidden && !patching) {
-            try { renderProgress(await requestProgress()); } catch { /* The next scheduled refresh retries. */ }
-        }
-    });
+        try { renderProgress(await requestProgress(), force); } catch { /* Keep the last saved snapshot visible. */ }
+    }
+    if (hostedProgress) {
+        window.addEventListener('storage', (event) => {
+            if (event.key === null || event.key === hostedProgress.storageKey) refreshProgress(true);
+        });
+    } else {
+        setInterval(refreshProgress, 2000);
+    }
+    document.addEventListener('visibilitychange', () => refreshProgress(online));
 } catch (error) {
     const message = document.querySelector('#load-error');
     message.textContent = error.message;

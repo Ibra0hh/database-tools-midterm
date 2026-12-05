@@ -1,35 +1,6 @@
 {
-  "revision": 4,
-  "updatedAt": "2026-12-05T17:17:14.943Z",
-  "statuses": {
-    "run": "done",
-    "functions": "pending",
-    "schema": "review",
-    "data": "pending",
-    "queries": "review",
-    "aggregate": "done",
-    "blocks": "review",
-    "lookup": "review",
-    "cursor": "current",
-    "objects": "pending",
-    "bank": "pending"
-  },
-  "notes": {
-    "run": "قرأنا استعلامات SELECT على جدول الموظفين وشغّلناها في Oracle.",
-    "schema": "راجعنا PRIMARY KEY وFOREIGN KEY وعلاقة واحد لمتعدد على الموظفين والأقسام. لسه بدنا نراجع إنشاء الجداول وتعديلها وباقي القيود.",
-    "queries": "الفلترة والترتيب واضحين. ضلّ بدنا تمرين على الربط بين جدولين والسجلات اللي ما إلها صف مرتبط.",
-    "aggregate": "طبّقنا COUNT(*) وSUM وGROUP BY وHAVING. ارجع لأمثلة المحاضرة لمراجعة COUNT(column) وMIN وMAX.",
-    "blocks": "مشينا سطر سطر على DECLARE وBEGIN والطباعة وIF وFOR الرقمية. باقي أنواع الحلقات و%TYPE بدها مراجعة.",
-    "lookup": "مرّينا على حالة صف واحد وصفر صفوف وعدّة صفوف. بنرجع نتتبّع SELECT INTO والاستثناءات من البداية بمثال واحد.",
-    "cursor": "آخر مثال بالتيرمنال اسمه Oracle - First Fetch. استخدمنا OPEN لتجهيز قراءة الرواتب، وFETCH INTO لجلب الراتب الأول (900)، وCLOSE لإنهاء القراءة. الخطوة الجايّة نتتبّع الجلب الثاني وكيف نعرف إن الصفوف خلصت باستخدام %NOTFOUND."
-  },
-  "notesEn": {
-    "run": "We read SELECT queries against the employee table and ran them in Oracle.",
-    "schema": "We reviewed primary keys, foreign keys, and one-to-many relationships with employees and departments. We still need to practice creating and altering tables and review the remaining constraints.",
-    "queries": "We covered filtering and sorting. We still need an exercise on joining two tables and finding rows with no match.",
-    "aggregate": "We practiced COUNT(*), SUM, GROUP BY, and HAVING. Use the lecture examples to review COUNT(column), MIN, and MAX.",
-    "blocks": "We traced DECLARE, BEGIN, output, IF, and a numeric FOR loop. Other loop forms and %TYPE need review.",
-    "lookup": "We discussed queries that return one, zero, or multiple rows. We’ll return to a single worked example of SELECT INTO and exception handling.",
-    "cursor": "Our last terminal example was Oracle - First Fetch. We used OPEN to prepare the salary query, FETCH INTO to read its first salary (900), and CLOSE to finish. Next we’ll trace a second fetch and use %NOTFOUND to detect the end of the result."
-  }
+  "revision": 5,
+  "statuses": {},
+  "notes": {},
+  "notesEn": {}
 }
