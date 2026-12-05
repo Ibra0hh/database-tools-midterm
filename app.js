@@ -1,5 +1,5 @@
-import { copy } from './study-copy.mjs';
-import { englishTopics, translateExamIndex } from './english-index.mjs';
+import { copy } from './study-copy.mjs?v=ac4f30f82700';
+import { englishTopics, translateExamIndex } from './english-index.mjs?v=3799df9107ab';
 
 const arabicTopics = {
     run: ['الاستعلامات الأساسية', 'SELECT وFROM وتسمية الأعمدة وقراءة ناتج الاستعلام.', 'SELECT · FROM'],
@@ -34,7 +34,7 @@ const currentLink = document.querySelector('#current-link');
 const languageSwitch = document.querySelector('#language-switch');
 const rows = new Map();
 const online = document.documentElement.dataset.hosted === 'pages';
-const hostedProgress = online ? await import('./pages-progress.mjs') : null;
+const hostedProgress = online ? await import('./pages-progress.mjs?v=9379ec810423') : null;
 let activeFilter = 'all';
 let state;
 let patching = false;
@@ -163,7 +163,7 @@ function appendSourceGroup(container, section, title, id, exclude) {
 }
 
 async function loadIndex() {
-    const response = await fetch('./Exam%20Index.html');
+    const response = await fetch('./Exam%20Index.html?v=d0d3e6eb58ea');
     if (!response.ok) throw new Error(strings.loadError);
     const original = new DOMParser().parseFromString(await response.text(), 'text/html');
     if (language === 'en') translateExamIndex(original);

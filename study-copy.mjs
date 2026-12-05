@@ -13,7 +13,7 @@ export const copy = {
         saved: 'انحفظ التقدّم.', browserSaved: 'انحفظ التقدّم بهالمتصفّح.',
         connectionError: 'تعذّر الاتصال بموقع الدراسة. جرّب تحديث الصفحة.',
         loadError: 'ما قدرنا نحمّل فهرس المادة.',
-        scope: 'نطاق الميد حسب الصور. موضوع Sequences خارج النطاق، وتمرين البنك آخر درس.',
+        scope: 'نطاق الميد حسب الصور. أسئلة ٢٦–٢٨ من ورقة العمل عن Sequences وخارج النطاق. تمرين البنك آخر درس.',
         portal: 'ملفات المحاضرات وورقة العمل بتفتح على Learning بحساب الجامعة.',
     },
     en: {
@@ -34,7 +34,7 @@ export const copy = {
         saved: 'Progress saved.', browserSaved: 'Progress saved in this browser.',
         connectionError: 'Could not connect to the study site. Try reloading the page.',
         loadError: 'Could not load the study index.',
-        scope: 'Midterm scope from the screenshots. Sequences are outside the scope. The banking exercise is the final lesson.',
+        scope: 'Midterm scope from the screenshots. Worksheet questions 26–28 cover Sequences and are outside the scope. The banking exercise is the final lesson.',
         portal: 'Sign in to Learning with your university account to open the original files.',
     },
 };

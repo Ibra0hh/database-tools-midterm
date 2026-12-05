@@ -1,4 +1,4 @@
-import { changeStatus, validStatuses, viewProgress } from './study-progress.mjs';
+import { changeStatus, validStatuses, viewProgress } from './study-progress.mjs?v=c2f6079c7745';
 
 const storageKey = `${new URL('./', import.meta.url).pathname}midterm-progress`;
 let published;
