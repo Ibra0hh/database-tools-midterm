@@ -58,6 +58,8 @@ button, summary, select { cursor: pointer; }
 .topbar nav a { border-block-end: 4px solid transparent; color: var(--ink); padding: 9px 6px 10px; text-decoration: none; font-size: 17px; font-weight: 650; }
 .topbar nav a[aria-current] { border-block-end-color: var(--accent); }
 .topbar nav a:hover { color: var(--accent); }
+.topbar nav .language-switch { color: var(--forest); background: var(--mint); border: 1px solid var(--border); border-radius: 8px; padding: 5px 11px; font-size: 15px; }
+.topbar nav .language-switch:hover { background: var(--mint-strong); }
 
 .container { padding: 12px 9px 46px; }
 .intro { margin-block: 0 18px; }
@@ -69,7 +71,8 @@ button, summary, select { cursor: pointer; }
 .current-label { display: inline-block; color: #fff; background: #0a5e46; border-radius: 9px; padding: 1px 13px; font-size: 14px; font-weight: 700; }
 .current-content h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.2; margin-block-start: 6px; font-weight: 780; }
 .current-content p { text-align: start; color: #f0faf1; font-size: clamp(.83rem, 2vw, 1.2rem); font-weight: 650; margin-block: 5px 10px; overflow-wrap: anywhere; }
-.current-content p[dir="auto"] { text-align: right; }
+:root[dir="rtl"] .current-content p[dir="auto"] { text-align: right; }
+:root[dir="ltr"] .current-content p[dir="auto"] { text-align: left; }
 .current-link { min-width: 172px; text-align: center; display: inline-block; border-radius: 10px; padding: 7px 17px; color: var(--ink); background: #fff; text-decoration: none; font-size: 17px; font-weight: 750; }
 .current-link:hover { background: var(--mint); }
 .terminal-icon { width: 124px; height: auto; flex: none; color: #d9f1e0; margin-inline-end: min(4vw, 58px); }
@@ -172,6 +175,7 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 99px; }
 .source-detail thead { background: var(--mint); }
 .source-detail th[scope="row"] { white-space: nowrap; }
 .source-detail pre { overflow-x: auto; direction: ltr; text-align: left; background: var(--mint); padding: 10px; border-radius: 8px; }
+.source-scope { padding: 8px 12px; border-inline-start: 3px solid var(--accent); margin-block: 8px 12px; color: var(--muted); background: var(--mint); }
 .feedback { position: fixed; inset-block-end: 18px; inset-inline-start: 18px; max-width: calc(100% - 36px); padding: 9px 15px; background: var(--forest); color: #fff; border-radius: 10px; box-shadow: 0 5px 16px #0a35282b; font-weight: 700; font-size: 15px; }
 .feedback[data-error="true"] { background: #87382d; }
 
@@ -187,6 +191,7 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 99px; }
     .topbar { padding: 9px 10px; min-height: 62px; gap: 8px; }
     .topbar nav { gap: 8px; }
     .topbar nav a { font-size: 13px; padding: 7px 3px; }
+    .topbar nav .language-switch { font-size: 12px; padding: 5px 6px; }
     .brand { gap: 7px; }
     .brand strong { font-size: 15px; }
     .brand small { font-size: 12px; }

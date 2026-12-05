@@ -9,24 +9,25 @@
     <script type="module" src="./app.js"></script>
 </head>
 <body>
-    <a class="skip" href="#index">انتقل لمواضيع الميد</a>
+    <a class="skip" href="#index" data-copy="skip">انتقل لمواضيع الميد</a>
     <header class="topbar">
         <a class="brand" href="#top">
             <span class="brand-icon" aria-hidden="true">
                 <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8.7c-3.7-2.7-7.2-3-11-1.8v16c3.8-1.3 7.3-.9 11 1.8 3.7-2.7 7.2-3.1 11-1.8v-16c-3.8-1.2-7.3-.9-11 1.8Zm0 0v16"/></svg>
             </span>
-            <span><strong>أدوات قواعد البيانات</strong><small>فهرس الميد</small></span>
+            <span><strong data-copy="brand">أدوات قواعد البيانات</strong><small data-copy="brandSubtitle">فهرس الميد</small></span>
         </a>
         <nav aria-label="التنقّل">
-            <a href="#index" aria-current="location">الفهرس</a>
-            <a href="#sources">المصادر</a>
+            <a href="#index" aria-current="location" data-copy="indexNav">الفهرس</a>
+            <a href="#sources" data-copy="sources">المصادر</a>
+            <a id="language-switch" class="language-switch" href="?lang=en" hreflang="en" lang="en">English</a>
         </nav>
     </header>
 
     <main id="top" class="container">
         <div class="intro">
-            <h1>فهرس الدراسة</h1>
-            <p>وين وصلنا، وشو ضلّ علينا بالميد.</p>
+            <h1 data-copy="heading">فهرس الدراسة</h1>
+            <p data-copy="intro">وين وصلنا، وشو ضلّ علينا بالميد.</p>
         </div>
 
         <div class="overview" aria-label="وضع الدراسة">
@@ -40,37 +41,37 @@
                 <svg class="terminal-icon" viewBox="0 0 124 80" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="118" height="70" rx="9"/><path d="m23 23 16 10-16 10m22 7h15"/></svg>
             </section>
             <section class="progress-card" aria-labelledby="progress-title">
-                <h2 id="progress-title">تقدّم الدراسة</h2>
+                <h2 id="progress-title" data-copy="progress">تقدّم الدراسة</h2>
                 <div class="progress-count" id="progress-count">—</div>
-                <p id="progress-caption">موضوع مكتمل</p>
+                <p id="progress-caption" data-copy="completed">موضوع مكتمل</p>
                 <progress id="study-progress" aria-labelledby="progress-title" value="0" max="1"></progress>
             </section>
         </div>
 
         <section id="index" aria-labelledby="index-title" class="index-section">
-            <h2 class="section-title" id="index-title">مواضيع الميد</h2>
+            <h2 class="section-title" id="index-title" data-copy="topics">مواضيع الميد</h2>
             <div id="filters" class="filters" role="group" aria-label="فلترة المواضيع">
-                <button type="button" data-filter="all" aria-pressed="true">الكل</button>
-                <button type="button" data-filter="done" aria-pressed="false">خلصناه</button>
-                <button type="button" data-filter="current" aria-pressed="false">قيد الدراسة</button>
-                <button type="button" data-filter="review" aria-pressed="false">للمراجعة</button>
-                <button type="button" data-filter="pending" aria-pressed="false">لسه</button>
+                <button type="button" data-filter="all" data-copy="all" aria-pressed="true">الكل</button>
+                <button type="button" data-filter="done" data-copy="done" aria-pressed="false">خلصناه</button>
+                <button type="button" data-filter="current" data-copy="current" aria-pressed="false">قيد الدراسة</button>
+                <button type="button" data-filter="review" data-copy="review" aria-pressed="false">للمراجعة</button>
+                <button type="button" data-filter="pending" data-copy="pending" aria-pressed="false">لسه</button>
             </div>
             <p id="load-error" class="message" role="alert" hidden></p>
             <div id="topics" class="topic-list"></div>
-            <p class="empty" id="empty" hidden>ما في مواضيع بهالحالة.</p>
+            <p class="empty" id="empty" data-copy="empty" hidden>ما في مواضيع بهالحالة.</p>
         </section>
 
         <section id="sources" class="sources" aria-labelledby="sources-title">
             <div class="source-bar">
                 <div>
-                    <h2 class="section-title" id="sources-title">المصادر</h2>
-                    <p>ملفات المحاضرات وورقة العمل.</p>
+                    <h2 class="section-title" id="sources-title" data-copy="sources">المصادر</h2>
+                    <p data-copy="included">٢٠ ملف محاضرة وورقة عمل.</p>
                 </div>
                 <div class="source-links">
-                    <a href="./Exam%20Index.html" target="_blank" rel="noopener">الفهرس الأصلي</a>
-                    <a href="#source-files">ملفات المحاضرات</a>
-                    <a href="https://elearning.ju.edu.jo/mod/resource/view.php?id=449256">ورقة العمل على Learning</a>
+                    <a href="./Exam%20Index.html" target="_blank" rel="noopener" data-copy="original">الفهرس الأصلي</a>
+                    <a href="#source-files" data-copy="sourceFiles">ملفات الميد</a>
+                    <a href="https://elearning.ju.edu.jo/mod/resource/view.php?id=449256" data-copy="worksheet">ورقة العمل على Learning</a>
                 </div>
             </div>
             <div id="source-content"></div>

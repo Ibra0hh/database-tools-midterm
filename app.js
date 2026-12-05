@@ -1,4 +1,7 @@
-const catalog = {
+import { copy } from './study-copy.mjs';
+import { englishTopics, translateExamIndex } from './english-index.mjs';
+
+const arabicTopics = {
     run: ['الاستعلامات الأساسية', 'SELECT وFROM وتسمية الأعمدة وقراءة ناتج الاستعلام.', 'SELECT · FROM'],
     functions: ['أنواع البيانات والدوال', 'أنواع البيانات في Oracle ودوال النص والتاريخ والتحويل.', 'NUMBER · VARCHAR2 · DATE'],
     schema: ['الجداول والمفاتيح', 'إنشاء الجداول وتعديلها، والمفاتيح والعلاقات والقيود.', 'PRIMARY KEY · FOREIGN KEY'],
@@ -12,7 +15,10 @@ const catalog = {
     bank: ['تمرين البنك الختامي', 'طبّق المفاتيح والربط والتجميع والمؤشّرات على ورقة العمل.', 'CUSTOMER · ACCOUNT · DEPOSITOR'],
 };
 
-const statuses = { pending: 'لسه', current: 'قيد الدراسة', review: 'للمراجعة', done: 'خلصناه' };
+const language = new URL(location.href).searchParams.get('lang') === 'en' ? 'en' : 'ar';
+const strings = copy[language];
+const catalog = language === 'en' ? englishTopics : arabicTopics;
+const statuses = Object.fromEntries(['pending', 'current', 'review', 'done'].map((id) => [id, strings[id]]));
 const iconPaths = {
     arrow: '<path d="m5 8 5 5 5-5"/>',
     pending: '<circle cx="10" cy="10" r="7.5"/>',
@@ -20,11 +26,12 @@ const iconPaths = {
     review: '<circle cx="10" cy="10" r="7.5"/><path d="M10 6.2v4.2m0 2.7v.2"/>',
     done: '<circle cx="10" cy="10" r="7.5"/><path d="m6.8 10 2.2 2.2 4.2-4.5"/>',
 };
-const number = new Intl.NumberFormat('ar-JO-u-nu-arab');
+const number = new Intl.NumberFormat(language === 'en' ? 'en' : 'ar-JO-u-nu-arab');
 const topics = document.querySelector('#topics');
 const filters = document.querySelector('#filters');
 const feedback = document.querySelector('#feedback');
 const currentLink = document.querySelector('#current-link');
+const languageSwitch = document.querySelector('#language-switch');
 const rows = new Map();
 const online = document.documentElement.dataset.hosted === 'pages';
 const hostedProgress = online ? await import('./pages-progress.mjs') : null;
@@ -33,14 +40,43 @@ let state;
 let patching = false;
 let notification;
 
+function updateLanguageLink() {
+    const target = language === 'en' ? 'ar' : 'en';
+    const url = new URL(location.href);
+    url.searchParams.set('lang', target);
+    languageSwitch.href = url.href;
+    languageSwitch.lang = target;
+    languageSwitch.hreflang = target;
+    languageSwitch.textContent = target === 'en' ? 'English' : 'العربية';
+}
+
+function localizeShell() {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'en' ? 'ltr' : 'rtl';
+    if (language === 'en') {
+        document.title = strings.title;
+        for (const element of document.querySelectorAll('[data-copy]')) {
+            element.textContent = strings[element.dataset.copy];
+        }
+        document.querySelector('nav').setAttribute('aria-label', strings.nav);
+        document.querySelector('.overview').setAttribute('aria-label', strings.overview);
+        filters.setAttribute('aria-label', strings.filters);
+        if (online) document.querySelector('[data-copy="worksheet"]').textContent = 'Worksheet on Learning';
+    }
+    updateLanguageLink();
+}
+
 function icon(name) {
     return `<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name]}</svg>`;
 }
 
 async function requestProgress(options) {
-    if (hostedProgress) return hostedProgress.requestProgress(Object.keys(catalog), options?.body);
+    if (hostedProgress) {
+        try { return await hostedProgress.requestProgress(Object.keys(catalog), options?.body); }
+        catch { throw new Error(strings.connectionError); }
+    }
     const response = await fetch('./api/progress', { cache: 'no-store', ...options });
-    if (!response.ok) throw new Error('تعذّر الاتصال بموقع الدراسة. جرّب تحديث الصفحة.');
+    if (!response.ok) throw new Error(strings.connectionError);
     return response.json();
 }
 
@@ -70,12 +106,12 @@ function buildTopic(article, index) {
             <div class="topic-progress">
                 <p class="topic-note" hidden></p>
                 <div class="topic-actions">
-                    <label>حالة الموضوع
-                        <select aria-label="حالة الموضوع">
+                    <label>${strings.status}
+                        <select>
                             ${Object.entries(statuses).map(([value, label]) => `<option value="${value}">${label}</option>`).join('')}
                         </select>
                     </label>
-                    <button type="button" class="mark-done">خلّصت الموضوع</button>
+                    <button type="button" class="mark-done">${strings.markDone}</button>
                 </div>
             </div>
         </div>`;
@@ -86,8 +122,8 @@ function buildTopic(article, index) {
     const detail = item.querySelector('.topic-detail');
     const skills = document.createElement('div');
     const references = document.createElement('div');
-    skills.innerHTML = '<h3>شو مطلوب تعرف؟</h3>';
-    references.innerHTML = '<h3>مراجع المحاضرات</h3>';
+    skills.innerHTML = `<h3>${strings.skills}</h3>`;
+    references.innerHTML = `<h3>${strings.references}</h3>`;
 
     for (const element of article.children) {
         if (element.matches('ul, .checkpoint')) skills.append(element.cloneNode(true));
@@ -96,7 +132,7 @@ function buildTopic(article, index) {
     detail.append(skills, references);
 
     const select = item.querySelector('select');
-    select.setAttribute('aria-label', `حالة ${title}`);
+    select.setAttribute('aria-label', strings.statusOf(title));
     select.addEventListener('change', () => saveTopic(item.id, select.value));
     const button = item.querySelector('.mark-done');
     button.addEventListener('click', () => saveTopic(item.id, 'done'));
@@ -128,15 +164,21 @@ function appendSourceGroup(container, section, title, id, exclude) {
 
 async function loadIndex() {
     const response = await fetch('./Exam%20Index.html');
-    if (!response.ok) throw new Error('ما قدرنا نحمّل فهرس المادة.');
+    if (!response.ok) throw new Error(strings.loadError);
     const original = new DOMParser().parseFromString(await response.text(), 'text/html');
+    if (language === 'en') translateExamIndex(original);
     const lessons = [...original.querySelectorAll('#lessons article, #worksheet article')];
     topics.append(...lessons.map(buildTopic));
 
     const container = document.querySelector('#source-content');
-    appendSourceGroup(container, original.querySelector('#sources'), 'ملفات المحاضرات', 'source-files', 'h2');
-    appendSourceGroup(container, original.querySelector('#worksheet'), 'أسئلة ورقة العمل ومراجعها', 'worksheet', 'h2, article');
-    appendSourceGroup(container, original.querySelector('#difference'), 'شو بتضيف Database Tools على مادة الداتابيس؟', 'difference', 'h2');
+    const sourceSection = original.querySelector('#sources');
+    const scope = original.createElement('p');
+    scope.className = 'source-scope';
+    scope.textContent = online ? `${strings.scope} ${strings.portal}` : strings.scope;
+    sourceSection.querySelector('p').after(scope);
+    appendSourceGroup(container, sourceSection, strings.sourceFiles, 'source-files', 'h2');
+    appendSourceGroup(container, original.querySelector('#worksheet'), strings.worksheetQuestions, 'worksheet', 'h2, article');
+    appendSourceGroup(container, original.querySelector('#difference'), strings.difference, 'difference', 'h2');
 }
 
 function setFilter(filter) {
@@ -166,22 +208,23 @@ function renderProgress(progress, force = false) {
         row.icon.innerHTML = icon(status);
         row.select.value = status;
         row.button.disabled = status === 'done';
-        row.button.textContent = status === 'done' ? 'تمّ إكمال الموضوع' : 'خلّصت الموضوع';
-        row.note.textContent = state.notes[id] || '';
+        row.button.textContent = status === 'done' ? strings.markedDone : strings.markDone;
+        row.note.textContent = (language === 'en' ? state.notesEn?.[id] : state.notes[id]) || '';
         row.note.hidden = !row.note.textContent;
     }
 
     const current = state.current || state.next;
-    document.querySelector('#current-label').textContent = state.current ? 'وين إحنا؟' : 'الموضوع الجاي';
-    document.querySelector('#current-title').textContent = catalog[current]?.[0] || 'خلّصت الفهرس';
-    document.querySelector('#current-subtitle').textContent = catalog[current]?.[2] || 'كل مواضيع الميد مكتملة';
+    document.querySelector('#current-label').textContent = state.current ? strings.now : strings.next;
+    document.querySelector('#current-title').textContent = catalog[current]?.[0] || strings.complete;
+    document.querySelector('#current-subtitle').textContent = catalog[current]?.[2] || strings.allComplete;
     currentLink.href = current ? `#${current}` : '#index';
-    currentLink.textContent = current ? 'افتح الموضوع' : 'ارجع للفهرس';
-    document.querySelector('#progress-count').textContent = `${number.format(completed)} من ${number.format(rows.size)}`;
+    currentLink.textContent = current ? strings.openTopic : strings.returnToIndex;
+    const formattedCount = strings.count(number.format(completed), number.format(rows.size));
+    document.querySelector('#progress-count').textContent = formattedCount;
     const progressBar = document.querySelector('#study-progress');
     progressBar.max = rows.size;
     progressBar.value = completed;
-    progressBar.setAttribute('aria-valuetext', `${number.format(completed)} من ${number.format(rows.size)} موضوع مكتمل`);
+    progressBar.setAttribute('aria-valuetext', `${formattedCount} ${strings.completed}`);
     setFilter(activeFilter);
 }
 
@@ -198,7 +241,7 @@ async function saveTopic(id, status) {
             body: JSON.stringify({ id, status }),
         });
         renderProgress(progress);
-        showFeedback(online ? 'انحفظ التقدّم بهالمتصفّح.' : 'انحفظ التقدّم.');
+        showFeedback(online ? strings.browserSaved : strings.saved);
     } catch (error) {
         rows.get(id).select.value = state.statuses[id] || 'pending';
         showFeedback(error.message, true);
@@ -208,10 +251,11 @@ async function saveTopic(id, status) {
 }
 
 function openLink() {
+    updateLanguageLink();
     const id = location.hash.slice(1);
     const target = document.getElementById(id);
     const sourceNav = target?.closest('#sources') || id === 'sources';
-    for (const link of document.querySelectorAll('.topbar nav a')) {
+    for (const link of document.querySelectorAll('.topbar nav a[href^="#"]')) {
         if ((link.hash === '#sources') === Boolean(sourceNav)) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
     }
@@ -235,6 +279,7 @@ document.addEventListener('click', (event) => {
 });
 
 try {
+    localizeShell();
     const [, progress] = await Promise.all([loadIndex(), requestProgress()]);
     renderProgress(progress, true);
     openLink();
