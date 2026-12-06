@@ -25,6 +25,7 @@ const lessons = {
         skills: [
             'Review NUMBER, VARCHAR2, and DATE. Use TO_DATE to convert text to a date, TO_CHAR to format a value as text, and TO_NUMBER to convert to a number. Practice SYSDATE, arithmetic, and concatenation with ||.',
             'Try LENGTH, INSTR, SUBSTR, UPPER, and LOWER. Use a compatible replacement value with NVL. For a text label in place of a missing number, convert the number with TO_CHAR first.',
+            "Extract the part after the first space with SUBSTR(ename, INSTR(ename, ' ') + 1). In AMAL HADDAD the space is at position 5, so the result starting at position 6 is HADDAD. In OMAR the search returns 0, so extraction starts at position 1 and returns OMAR.",
         ],
         practice: 'Convert a date written as text, format it for display, and extract the word after the first space in a name.',
         references: ['Display part of a date', 'Find text within text', 'NVL with text and numbers', 'TO_DATE format', 'Convert a value before NVL'],

@@ -1,5 +1,5 @@
 import { copy } from './study-copy.mjs?v=32ffb8b8d413';
-import { englishTopics, translateExamIndex } from './english-index.mjs?v=3799df9107ab';
+import { englishTopics, translateExamIndex } from './english-index.mjs?v=59eb2c7d5e0a';
 
 const arabicTopics = {
     run: ['الاستعلامات الأساسية', 'SELECT وFROM وتسمية الأعمدة وقراءة ناتج الاستعلام.', 'SELECT · FROM'],
@@ -165,7 +165,7 @@ function appendSourceGroup(container, section, title, id, exclude) {
 }
 
 async function loadIndex() {
-    const response = await fetch('./Exam%20Index.html?v=d0d3e6eb58ea');
+    const response = await fetch('./Exam%20Index.html?v=bd607c69e4b5');
     if (!response.ok) throw new Error(strings.loadError);
     const original = new DOMParser().parseFromString(await response.text(), 'text/html');
     if (language === 'en') translateExamIndex(original);
